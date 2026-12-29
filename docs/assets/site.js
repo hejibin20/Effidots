@@ -42,6 +42,24 @@ if (gallery) {
   }
   gallery.classList.add('enhanced');
   setScreen(location.hash.slice(1));
+
+  // Hidden lazy images would otherwise start downloading on the first click.
+  // Reuse the actual slide images so opening them at full size uses the same URL.
+  if (!navigator.connection?.saveData && 'IntersectionObserver' in window) {
+    const nearby = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      nearby.disconnect();
+      for (const screen of screens) {
+        if (!screen.hidden) continue;
+        const image = screen.querySelector('img');
+        image.fetchPriority = 'low';
+        image.loading = 'eager';
+        image.decode?.().catch(() => {}); // A failed decode must never block a tab.
+      }
+    }, {rootMargin: '600px 0px'});
+    nearby.observe(gallery);
+  }
+
   tabs.forEach(tab => tab.addEventListener('click', event => {
     if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
