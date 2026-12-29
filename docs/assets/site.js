@@ -93,51 +93,99 @@ if (lightbox.showModal) {
   });
 }
 
-// Keep the normal GitHub release page as a fallback, even without scripting.
+// The two mirrors can publish at different times. Only use an exact, complete installer pair.
+function installersFor(source, release) {
+  if (!release || release.draft || release.prerelease ||
+      typeof release.tag_name !== 'string' || !/^v\d+\.\d+\.\d+$/.test(release.tag_name) ||
+      !Array.isArray(release.assets)) return null;
+  const tag = release.tag_name;
+  const version = tag.slice(1);
+  const files = {windows:'Effidots_'+version+'_x64-setup.exe', ubuntu:'Effidots-'+version+'-linux-amd64.deb'};
+  const links = {tag, notes:source.repo+'/releases/tag/'+tag};
+  for (const [platform, name] of Object.entries(files)) {
+    const href = source.repo+'/releases/download/'+tag+'/'+name;
+    const found = release.assets.some(a => a && a.name === name && a.browser_download_url === href &&
+      (a.state === undefined || a.state === 'uploaded') && (a.size === undefined || a.size > 0));
+    if (!found) return null;
+    links[platform] = href;
+  }
+  return links;
+}
+
 const downloads = document.getElementById('download');
-async function resolveRelease() {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(),6000);
-  try {
-    const repo = 'hejibin20/Effidots';
-    const response = await fetch('https://api.github.com/repos/' + repo + '/releases/latest', {
-      credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal
-    });
-    if (!response.ok) return;
-    const release = await response.json();
-    if (!/^v\d+\.\d+\.\d+$/.test(release.tag_name) || release.draft || release.prerelease) return;
-    const tag = release.tag_name;
-    const n = tag.slice(1);
-    const suffixes = {windows:'_'+n+'_x64-setup.exe',ubuntu:'-'+n+'-linux-amd64.deb'};
-    for (const [os, suffix] of Object.entries(suffixes)) {
-      const installer = downloads.querySelector('[data-os='+os+']');
-      if (!installer) continue;
-      for (const brand of ['Effidots', 'Mirror']) {
-        const file = brand + suffix;
-        const link = 'https://github.com/' + repo + '/releases/download/' + tag + '/' + file;
-        if (release.assets.some(a => a.name === file && a.browser_download_url === link && a.state === 'uploaded' && a.size > 0)) {
-          installer.href = link;
-          break;
-        }
+const sources = {
+  github:{ repo:'https://github.com/hejibin20/Effidots', api:'https://api.github.com/repos/hejibin20/Effidots/releases/latest' },
+  gitee:{ repo:'https://gitee.com/hejibin20/look_at_me-releases', api:'https://gitee.com/api/v5/repos/hejibin20/look_at_me-releases/releases/latest' }
+};
+
+function setupDownloads(section) {
+  const picker = section.querySelector('.source-picker');
+  const choices = picker.querySelector('.sources');
+  const installers = Array.from(section.querySelectorAll('a[data-os]'));
+  let active = section.dataset.default;
+
+  function showSource(key) {
+    active = key;
+    const src = sources[key];
+    for (const a of installers) {
+      a.href = src.links[a.dataset.os];
+      a.setAttribute('aria-label', a.textContent.trim()+' · '+src.name+' '+src.links.tag);
+    }
+    for (const [id, item] of Object.entries(sources)) {
+      item.button.setAttribute('aria-pressed', String(id === key));
+    }
+  }
+
+  // Each source has its own verified release snapshot, including when an API is unavailable.
+  for (const [key, src] of Object.entries(sources)) {
+    src.notes = section.querySelector('[data-source='+key+']');
+    src.name = src.notes.firstChild.textContent.trim();
+    const tag = src.notes.querySelector('span').textContent;
+    const version = tag.slice(1);
+    const base = src.repo+'/releases/download/'+tag+'/Effidots';
+    src.links = {tag,windows:base+'_'+version+'_x64-setup.exe',ubuntu:base+'-'+version+'-linux-amd64.deb'};
+    src.button = document.createElement('button');
+    src.button.type = 'button';
+    src.button.textContent = src.name;
+    src.button.addEventListener('click', () => showSource(key));
+    choices.append(src.button);
+  }
+  showSource(active);
+  picker.hidden = false;
+
+  async function refresh(key) {
+    const src = sources[key];
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 6000);
+    try {
+      const response = await fetch(src.api, {
+        credentials:'omit', referrerPolicy:'no-referrer', signal:controller.signal, redirect:'error'
+      });
+      if (!response.ok) return;
+      const next = installersFor(src, await response.json());
+      if (!next) return;
+      src.links = next;
+      src.notes.href = next.notes;
+      src.notes.querySelector('span').textContent = next.tag;
+      if (active === key) showSource(key);
+    } catch { /* Keep this mirror's last confirmed direct links and release notes. */ }
+    finally { clearTimeout(timer); }
+  }
+  let requested = false;
+  function prepareDownload() {
+    if (requested) return;
+    requested = true;
+    Object.keys(sources).forEach(refresh);
+  }
+  document.querySelectorAll('a[href="#download"]').forEach(a => a.addEventListener('click',prepareDownload));
+  if ('IntersectionObserver' in window) {
+    const watch = new IntersectionObserver(items => {
+      if (items.some(item => item.isIntersecting)) {
+        watch.disconnect();
+        prepareDownload();
       }
-    }
-    document.getElementById('version').textContent = tag;
-  } catch { /* Direct release page links stay usable. */ }
-  finally { clearTimeout(timer); }
+    },{rootMargin:'200px'});
+    watch.observe(section);
+  } else prepareDownload();
 }
-let requested = false;
-function prepareDownload() {
-  if (requested) return;
-  requested = true;
-  resolveRelease();
-}
-document.querySelectorAll('a[href="#download"]').forEach(a => a.addEventListener('click',prepareDownload));
-if ('IntersectionObserver' in window) {
-  const watch = new IntersectionObserver(items => {
-    if (items.some(item => item.isIntersecting)) {
-      watch.disconnect();
-      prepareDownload();
-    }
-  },{rootMargin:'200px'});
-  watch.observe(downloads);
-}
+if (downloads && downloads.querySelector('.source-picker')) setupDownloads(downloads);

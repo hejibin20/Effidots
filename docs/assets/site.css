@@ -133,3 +133,17 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:1150px){.suggestion{display:none}}
 @media(min-width:375px) and (max-width:930px){.suggestion{display:inline}}
 @media(max-width:520px){.suggestion{font-size:13px;max-width:68px;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}}
+
+.source-picker:not([hidden]){display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px 16px;margin:22px auto 0;font-size:16px;color:var(--muted)}
+.sources{display:inline-flex;border:1px solid #bdcedb;border-radius:13px;background:#ffffffda;padding:4px;gap:3px}
+.sources button{position:relative;background:none;border:0;font-weight:620;font-size:16px;letter-spacing:0;line-height:1.35;min-height:38px;min-width:104px;border-radius:9px;color:var(--muted);padding:6px 17px}
+.sources button:hover{background:var(--soft);color:var(--teal)}
+.sources button[aria-pressed=true]{color:#00594f;background:#d4f5ed;box-shadow:inset 0 0 0 1px #64beae}
+.sources button[aria-pressed=true]:before{content:'';display:inline-block;width:6px;height:11px;border:solid currentColor;border-width:0 2px 2px 0;margin-right:10px;transform:translateY(-1px) rotate(45deg)}
+.sources button:focus-visible{outline-offset:1px}
+.source-picker:not([hidden])+.installers{margin-top:20px}
+.download .mirrors{gap:8px 22px;margin-top:22px}
+.mirrors>span{font-weight:450;color:var(--muted)}
+.mirrors a{white-space:nowrap;min-height:32px}
+@media(max-width:560px){.source-picker:not([hidden]){flex-direction:column}.mirrors>span{width:100%}.download .mirrors{gap:4px 16px}}
+@media(max-width:355px){.download .mirrors{font-size:14px;gap:3px 12px}.mirrors a{gap:3px}.sources button{min-width:94px;padding-inline:10px}}
