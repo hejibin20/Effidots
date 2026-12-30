@@ -29,7 +29,7 @@ Effidots uses colored squares like those on GitHub’s contribution graph to tra
 
 Reaching your daily work target earns 1 point, with a daily maximum of 1.5 points. You can allow for breaks each hour without changing the actual work time logged. Left-click a square to add points. You can also add or subtract points for habits you want to build or break. The charts below the calendar let you compare your average scores over time.
 
-<sub>¹ In some apps, including ChatGPT, Effidots can use system accessibility features to read project names, conversation titles and titles of pages in built-in browsers. What it can read depends on the app layout and system permissions. Check the Effidots Timeline timeline to see which titles are available.</sub>
+<sub>¹ In some apps, including ChatGPT, Effidots can use system accessibility features to read project names, conversation titles and titles of pages in built-in browsers. What it can read depends on the app layout and system permissions. Check Effidots Timeline to see which titles it detected.</sub>
 
 <p align="center">
   <a href="images/en-US/home.webp"><img src="images/en-US/home.webp" width="1080" alt="Dashboard"></a><br>
