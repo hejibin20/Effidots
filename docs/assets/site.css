@@ -149,3 +149,37 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:355px){.download .mirrors{font-size:14px;gap:3px 12px}.mirrors a{gap:3px}.sources button{min-width:94px;padding-inline:10px}}
 #notes .sample-note{font-size:.91em;line-height:1.55}
 .goal-preview{color:var(--teal);font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:zoom-in}
+/* The film is optional. Keep the first screen image-only until the visitor presses play. */
+.actions .demo-link{gap:8px;white-space:nowrap}
+.demo-link .i{width:1.32em;height:1.32em;color:var(--teal)}
+.demo-link span{font-size:.84em;font-weight:500;font-variant-numeric:tabular-nums;color:var(--muted)}
+#demo-player{width:min(94vw,1600px,calc((100vh - 124px)*16/9));width:min(94vw,1600px,calc((100dvh - 124px)*16/9));border-radius:15px;background:#0c1d32;box-shadow:0 18px 80px #05102160;overflow:auto;color:#f5faff}
+#demo-player::backdrop{background:#06172fda}
+#demo-player video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#071628}
+#demo-player video::cue{background:rgba(5,20,38,.87);color:white;font-size:clamp(12px,1.8vw,26px)}
+.demo-footer{display:flex;gap:16px;align-items:center;padding:8px 12px 8px 20px}
+.demo-footer small{color:#d6e5f4;font-size:14px;line-height:1.55}
+.demo-footer a{display:flex;align-items:center;gap:5px;margin-left:auto;min-height:40px;font-size:14px;white-space:nowrap}
+.demo-footer a:hover{text-decoration:underline;text-underline-offset:3px}
+.demo-footer button{position:static;background:#ffffff12;border:0;color:white;box-shadow:none}
+.demo-footer button:hover{background:#ffffff28}
+@media(min-width:931px) and (max-width:1023px){
+ .actions .btn{padding-inline:10px;gap:7px}
+}
+@media(max-width:374px){
+ .actions .demo-link span{display:none}
+ .actions .primary{padding-inline:10px;gap:6px}
+}
+@media(max-width:355px){.actions .primary .i{display:none}}
+@media(max-width:600px){
+ .demo-footer{gap:6px 12px;flex-wrap:wrap;padding:12px 14px 8px}
+ .demo-footer small{font-size:13px;width:100%}
+ .demo-footer a{margin:0 auto 0 0}
+ .actions .demo-link{gap:6px}
+}
+@media(max-height:480px) and (orientation:landscape){
+ #demo-player{width:min(94vw,calc((100dvh - 80px)*16/9))}
+ .demo-footer{flex-wrap:nowrap;padding:5px 9px;gap:9px}
+ .demo-footer small{width:auto;font-size:11px;line-height:1.25}
+ .demo-footer a{margin:0 0 0 auto;font-size:12px}
+}

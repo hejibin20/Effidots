@@ -76,7 +76,7 @@ if (gallery) {
     }
   });
 }
-const lightbox = document.querySelector('dialog');
+const lightbox = document.querySelector('dialog:not(#demo-player)');
 if (lightbox.showModal) {
   const view = lightbox.querySelector('img');
   for (const link of document.querySelectorAll('.enlarge, .goal-preview')) {
@@ -90,6 +90,34 @@ if (lightbox.showModal) {
   }
   lightbox.addEventListener('click', event => {
     if (event.target === lightbox) lightbox.close();
+  });
+}
+
+// The link still opens the MP4 when scripts or modal dialogs are unavailable.
+const demo = document.querySelector('#demo-player');
+const watch = document.querySelector('.demo-link');
+if (demo?.showModal && watch) {
+  const film = demo.querySelector('video');
+  const subtitles = film.querySelector('track');
+  watch.setAttribute('aria-haspopup', 'dialog');
+  watch.addEventListener('click', event => {
+    if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    demo.showModal();
+    film.poster = film.dataset.poster;
+    if (!subtitles.hasAttribute('src')) subtitles.src = subtitles.dataset.src;
+    film.src = watch.href;
+    // Native controls remain available if the browser defers playback.
+    film.play().catch(() => {});
+  });
+  demo.addEventListener('click', event => {
+    if (event.target === demo) demo.close();
+  });
+  demo.addEventListener('close', () => {
+    if (demo.open) return;
+    film.pause();
+    film.removeAttribute('src');
+    film.load();
   });
 }
 
