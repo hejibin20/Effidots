@@ -40,7 +40,9 @@ Avec le calcul automatique, atteindre votre objectif quotidien rapporte 1 point.
 
 Les tâches ponctuelles et récurrentes apparaissent à droite de l’écran d’accueil. Pour compter les répétitions, placez `#` devant le nombre, comme dans « Boire #8 verres d’eau ». Un clic droit sur une case ouvre les notes du jour. Vous pouvez écrire dans votre journal, ajouter des images, indiquer un jour de repos ou ajuster le score.
 
-**Aperçu de la version 0.2.90** · Cliquez sur le drapeau pour fixer vos objectifs annuels. Si le 31 décembre fait partie de la période d’enregistrement, un rappel indique les objectifs en attente. Cochez un objectif en avance pour le déplacer dans les notes du jour. Le [bilan annuel](../../images/fr-FR/report-goals.webp) en indique la date et l’heure. Le dernier jour de report d’une tâche ponctuelle, dès 15 h, Effidots propose de la reporter à nouveau. Vous pouvez aussi la marquer « Obsolète » dans la liste.
+Cliquez sur le drapeau pour fixer vos objectifs annuels. Si le 31 décembre fait partie de la période d’enregistrement, un rappel indique les objectifs en attente. Cochez un objectif en avance pour le déplacer dans les notes du jour. Le [bilan annuel](../../images/fr-FR/report-goals.webp) en indique la date et l’heure. Le dernier jour de report d’une tâche ponctuelle, dès 15 h, Effidots propose de la reporter à nouveau. Vous pouvez aussi la marquer « Obsolète » dans la liste.
+
+Si vous avez commencé à utiliser Effidots au plus tard le 4 février 2027, vous pouvez gagner la médaille Petite étincelle. Gardez au moins une tâche d’exemple dans la liste de départ et cochez toutes celles que vous avez gardées. Vous pouvez terminer la liste plus tard.
 
 <p align="center">
   <a href="../../images/fr-FR/notes.webp"><img src="../../images/fr-FR/notes.webp" width="300" alt="Exemple · Notes et tâches du jour"></a><br>
@@ -64,7 +66,7 @@ Les séances peuvent être ponctuelles ou récurrentes. Le **Temps de travail** 
 
 **À la création, choisissez si les boucliers permettent d’annuler ou de quitter la séance. Ce choix est définitif une fois enregistré.** Si vous l’autorisez, annuler avant le début coûte 1 bouclier et terminer plus tôt en coûte 2. La sortie d’urgence coûte 1 bouclier et suspend la séance pendant 1 heure maximum, une fois toutes les 24 heures. Si vous activez un délai de réflexion, les restrictions restent en vigueur jusqu’à son terme dans les trois cas.
 
-Aucun achat nécessaire. Vous recevez chaque mois 3 boucliers valables jusqu’à la fin du mois. Vous pouvez aussi échanger 4 médailles contre 1 bouclier que vous conservez d’un mois sur l’autre.
+Aucun achat nécessaire. Vous recevez 9 boucliers le premier mois et 6 le suivant. Vous conservez ceux qui restent. À partir du troisième mois, les 3 boucliers offerts chaque mois sont utilisés en priorité et expirent à la fin du mois. Vous pouvez échanger 4 médailles hebdomadaires contre 1 bouclier valable les mois suivants.
 
 <p align="center">
   <a href="../../images/fr-FR/rules.webp"><img src="../../images/fr-FR/rules.webp" width="380" alt="Exemple · Mots-clés autorisés"></a>
@@ -105,7 +107,7 @@ Ouvrez la section **Assets** sur [GitHub](https://github.com/hejibin20/Effidots/
 - **Ubuntu 22.04+ amd64** · `linux-amd64.deb` · glibc ≥ 2.35
 
 * **Captures d’écran** · Effidots enregistre le temps de travail, les titres des fenêtres et les captures d’écran nécessaires à la relecture. Des messages et des notifications peuvent y figurer.
-* **Titres uniquement** · Enregistre le nom des applications et le titre des fenêtres et calcule le temps de travail sans capturer l’écran.
+* **Titres uniquement** · Calcule le temps de travail à partir du titre des fenêtres. La chronologie affiche aussi le nom de l’application.
 * **Scores manuels** · Vous saisissez vos scores. Effidots n’enregistre ni temps de travail, ni titres, ni captures.
 
 Par défaut, le suivi est continu. Choisissez les dates dans **Réglages → Points → Période de suivi**. Le suivi s’arrête à la fin du dernier jour et l’historique est conservé. Les séances de concentration manuelles, programmées et quotidiennes doivent se dérouler dans cette période. L’engagement à se coucher tôt et le blocage actif restent indépendants.

@@ -40,7 +40,9 @@ Con la puntuación automática, alcanzar tu objetivo diario vale 1 punto. El má
 
 Las tareas puntuales y periódicas aparecen a la derecha de la pantalla principal. Para contar repeticiones, pon `#` delante del número, como en «Beber #8 vasos de agua». Haz clic derecho en una casilla para abrir las notas del día, escribir en el diario, añadir imágenes, marcar un día libre o ajustar la puntuación.
 
-**Avance de la versión 0.2.90** · Pulsa la bandera para fijar objetivos anuales. Si el 31 de diciembre está dentro del periodo de registro, ese día verás los objetivos pendientes como recordatorios. Si marcas uno como cumplido antes de esa fecha, pasará a las notas de ese día. El [informe anual](../../images/es-ES/report-goals.webp) mostrará la fecha y la hora. El último día de prórroga de una tarea puntual, Effidots te ofrecerá ampliarla desde las 15:00. También puedes marcarla como «Obsoleta» en la lista.
+Pulsa la bandera para fijar objetivos anuales. Si el 31 de diciembre está dentro del periodo de registro, ese día verás los objetivos pendientes como recordatorios. Si marcas uno como cumplido antes de esa fecha, pasará a las notas de ese día. El [informe anual](../../images/es-ES/report-goals.webp) mostrará la fecha y la hora. El último día de prórroga de una tarea puntual, Effidots te ofrecerá ampliarla desde las 15:00. También puedes marcarla como «Obsoleta» en la lista.
+
+Si empezaste a usar Effidots el 4 de febrero de 2027 o antes, puedes ganar la medalla Una pequeña chispa. Conserva al menos una tarea de ejemplo en la lista inicial y marca como hechas todas las que conserves. Puedes terminar la lista más adelante.
 
 <p align="center">
   <a href="../../images/es-ES/notes.webp"><img src="../../images/es-ES/notes.webp" width="300" alt="Ejemplo · Notas y tareas del día"></a><br>
@@ -64,7 +66,7 @@ Programa sesiones puntuales o periódicas. **Tiempo de trabajo** cuenta la activ
 
 **Al programar la sesión, decide si podrás cancelarla o salir con escudos. No podrás cambiarlo después de guardar.** Si lo permites, cancelar antes del inicio cuesta 1 escudo y terminar antes de tiempo cuesta 2. La salida de emergencia cuesta 1 escudo y permite pausar hasta 1 hora, una vez cada 24 horas. Si configuras un periodo de espera, las restricciones se mantienen hasta que termine el plazo en los tres casos.
 
-No hace falta comprar escudos. Recibes 3 al mes que caducan a fin de mes. Puedes canjear 4 medallas por 1 escudo que se conserva de un mes a otro.
+No hace falta comprar escudos. Recibes 9 escudos el primer mes y 6 el siguiente. Los que no uses se conservan. A partir del tercer mes, los 3 escudos mensuales se usan primero y caducan a fin de mes. Puedes canjear 4 medallas semanales por 1 escudo que se conserva de un mes a otro.
 
 <p align="center">
   <a href="../../images/es-ES/rules.webp"><img src="../../images/es-ES/rules.webp" width="380" alt="Ejemplo · Palabras permitidas"></a>
@@ -105,7 +107,7 @@ Abre **Assets** en [GitHub](https://github.com/hejibin20/Effidots/releases/lates
 - **Ubuntu 22.04+ amd64** · `linux-amd64.deb` · glibc ≥ 2.35
 
 * **Capturas de pantalla** · Registra el tiempo de trabajo y los títulos de las ventanas. Guarda capturas para reproducir la jornada. También pueden aparecer mensajes y notificaciones.
-* **Solo títulos** · Registra los nombres de las aplicaciones y los títulos de las ventanas y calcula el tiempo de trabajo sin hacer capturas.
+* **Solo títulos** · Calcula el tiempo de trabajo a partir de los títulos de las ventanas. La cronología también muestra el nombre de la aplicación.
 * **Puntuación manual** · Introduce la puntuación a mano. Effidots no registra horas de trabajo, títulos ni capturas.
 
 El registro es continuo por defecto. Puedes elegir las fechas en **Ajustes → Puntuación → Periodo de registro**. El registro se detiene al terminar el último día y se conserva el historial. Las sesiones de concentración manuales, programadas y diarias deben completarse dentro del periodo. El compromiso de dormir temprano y el bloqueo activo son independientes.

@@ -40,7 +40,9 @@ Reaching your daily work target earns 1 point, with a daily maximum of 1.5 point
 
 One-time and recurring tasks appear on the right of the home screen. To count repetitions, put `#` before a number, as in “Drink #8 glasses of water”. Right-click a square to open the day’s notes, write a diary entry, add images, mark a day off or adjust your score.
 
-**0.2.90 preview** · Click the flag to set annual goals. Unfinished goals appear as reminders on December 31 if it falls within your recording period. Check one off early and it moves to that day’s notes. Your [year in review](images/en-US/report-goals.webp) shows when you finished. On the last day a one-time task carries over, Effidots offers another extension from 3 pm. You can mark the task “No longer needed” in the list.
+Click the flag to set annual goals. Unfinished goals appear as reminders on December 31 if it falls within your recording period. Check one off early and it moves to that day’s notes. Your [year in review](images/en-US/report-goals.webp) shows when you finished. On the last day a one-time task carries over, Effidots offers another extension from 3 pm. You can mark the task “No longer needed” in the list.
+
+If you first used Effidots on or before February 4, 2027, you can earn the A Little Spark medal. Keep at least one sample task on the starter list and check off all the ones you keep. You can finish the list later.
 
 <p align="center">
   <a href="images/en-US/notes.webp"><img src="images/en-US/notes.webp" width="300" alt="Example · Notes and tasks for one day"></a><br>
@@ -64,7 +66,7 @@ Schedule a single session or a recurring one. **Work time** counts activity in a
 
 **When scheduling, choose whether shields can cancel or end the session. You can’t change this after saving.** If allowed, canceling before the start costs 1 shield and ending early costs 2. Emergency exit costs 1 shield and pauses focus for up to 1 hour, once every 24 hours. If you set a cooling-off period, all three actions take effect only after it ends. Restrictions stay in place while you wait.
 
-You don’t need to buy shields. You get 3 each month, valid for that month only. Trade 4 medals for 1 shield that carries over.
+You don’t need to buy shields. You get 9 in your first calendar month and 6 in the next. Unused shields from both months carry over. Starting in month three, the 3 monthly shields are used first and expire at the end of the month. You can trade 4 weekly medals for 1 shield that carries over.
 
 <p align="center">
   <a href="images/en-US/rules.webp"><img src="images/en-US/rules.webp" width="380" alt="Example · Allowed keywords"></a>
@@ -105,7 +107,7 @@ Open **Assets** on [GitHub](https://github.com/hejibin20/Effidots/releases/lates
 - **Ubuntu 22.04+ amd64** · `linux-amd64.deb` · glibc ≥ 2.35
 
 * **Screenshots** · Records work time, window titles and screenshots for replay. Messages and notifications may appear in screenshots.
-* **Titles only** · Logs app names and window titles and tracks work time without taking screenshots.
+* **Titles only** · Tracks work time by window title. The timeline also shows the app name.
 * **Fully manual** · Enter scores yourself. Effidots records no work time, window titles or screenshots.
 
 Recording is continuous by default. In **Settings → Scoring → Recording period**, you can set a date range. Recording stops after the end date and your history stays available. One-off, scheduled and daily focus sessions must fit within this period. Bedtime commitments and active blocking run independently.

@@ -40,7 +40,9 @@ Na pontuação automática, atingir a meta diária de trabalho vale 1 ponto, com
 
 Tarefas avulsas e recorrentes aparecem à direita da tela inicial. Para contar repetições, coloque `#` antes do número, como em “Beber #8 copos de água”. Clique com o botão direito em um quadrado para abrir as notas do dia, escrever no diário, inserir imagens, marcar uma folga ou ajustar a pontuação.
 
-**Prévia da versão 0.2.90** · Clique na bandeira para definir metas anuais. Se 31 de dezembro estiver no período de registro, as metas pendentes aparecem como lembretes nessa data. As metas atingidas antes do prazo passam para as notas do dia da conclusão. O [relatório anual](../../images/pt-BR/report-goals.webp) mostra a data e a hora. No último dia de prorrogação de uma tarefa avulsa, o Effidots oferece mais prazo a partir das 15h. Você também pode marcá-la como “Obsoleta” na lista.
+Clique na bandeira para definir metas anuais. Se 31 de dezembro estiver no período de registro, as metas pendentes aparecem como lembretes nessa data. As metas atingidas antes do prazo passam para as notas do dia da conclusão. O [relatório anual](../../images/pt-BR/report-goals.webp) mostra a data e a hora. No último dia de prorrogação de uma tarefa avulsa, o Effidots oferece mais prazo a partir das 15h. Você também pode marcá-la como “Obsoleta” na lista.
+
+Se você começou a usar o Effidots até 4 de fevereiro de 2027, pode ganhar a medalha Pequena faísca. Mantenha pelo menos uma tarefa de exemplo na lista inicial e marque todas as que mantiver como concluídas. Você pode terminar a lista depois.
 
 <p align="center">
   <a href="../../images/pt-BR/notes.webp"><img src="../../images/pt-BR/notes.webp" width="300" alt="Exemplo · Notas e tarefas do dia"></a><br>
@@ -64,7 +66,7 @@ Agende sessões avulsas ou recorrentes. **Tempo de trabalho** conta a atividade 
 
 **Ao agendar, escolha se poderá usar escudos para cancelar ou sair da sessão. Essa escolha não pode ser alterada depois de salvar.** Se permitir, cancelar antes do início custa 1 escudo e encerrar mais cedo custa 2. A saída de emergência custa 1 escudo e permite pausar por até 1 hora, uma vez a cada 24 horas. Se houver um período de espera, as restrições continuam até o fim desse prazo nos três casos.
 
-Não é preciso comprar escudos. Você recebe 3 por mês, válidos até o fim do mês. Também pode trocar 4 medalhas por 1 escudo que passa de um mês para o outro.
+Não é preciso comprar escudos. Você recebe 9 escudos no primeiro mês e 6 no seguinte. Os que sobrarem continuam válidos. A partir do terceiro mês, os 3 escudos mensais são usados primeiro e expiram no fim do mês. Você pode trocar 4 medalhas semanais por 1 escudo que continua válido nos meses seguintes.
 
 <p align="center">
   <a href="../../images/pt-BR/rules.webp"><img src="../../images/pt-BR/rules.webp" width="380" alt="Exemplo · Palavras permitidas"></a>
@@ -105,7 +107,7 @@ Abra a seção **Assets** no [GitHub](https://github.com/hejibin20/Effidots/rele
 - **Ubuntu 22.04+ amd64** · `linux-amd64.deb` · glibc ≥ 2.35
 
 * **Capturas de tela** · Registra o tempo de trabalho e os títulos das janelas e salva capturas para reprodução. Mensagens e notificações podem aparecer nas imagens.
-* **Somente títulos** · Registra os nomes dos aplicativos e os títulos das janelas e calcula o tempo de trabalho sem capturar a tela.
+* **Somente títulos** · Calcula o tempo de trabalho com base nos títulos das janelas. A linha do tempo também mostra o nome do aplicativo.
 * **Pontuação manual** · Você insere as notas. O Effidots não registra tempo de trabalho, títulos de janelas nem capturas de tela.
 
 Por padrão, o registro é contínuo. Você pode escolher as datas em **Ajustes → Pontuação → Período de registro**. O registro para ao fim do último dia e o histórico é mantido. As sessões de foco manuais, agendadas e diárias devem ocorrer dentro desse período. O compromisso de dormir cedo e o bloqueio ativo continuam independentes.
