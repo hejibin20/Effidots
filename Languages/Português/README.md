@@ -40,6 +40,8 @@ Na pontuação automática, atingir a meta diária de trabalho vale 1 ponto, com
 
 Tarefas avulsas e recorrentes aparecem à direita da tela inicial. Para contar repetições, coloque `#` antes do número, como em “Beber #8 copos de água”. Clique com o botão direito em um quadrado para abrir as notas do dia, escrever no diário, inserir imagens, marcar uma folga ou ajustar a pontuação.
 
+**Prévia da versão 0.2.90** · Clique na bandeira para definir metas anuais. Se 31 de dezembro estiver no período de registro, as metas pendentes aparecem como lembretes nessa data. As metas atingidas antes do prazo passam para as notas do dia da conclusão. O [relatório anual](../../images/pt-BR/report-goals.webp) mostra a data e a hora. No último dia de prorrogação de uma tarefa avulsa, o Effidots oferece mais prazo a partir das 15h. Você também pode marcá-la como “Obsoleta” na lista.
+
 <p align="center">
   <a href="../../images/pt-BR/notes.webp"><img src="../../images/pt-BR/notes.webp" width="300" alt="Exemplo · Notas e tarefas do dia"></a><br>
   <sub>Exemplo · Notas e tarefas do dia</sub>

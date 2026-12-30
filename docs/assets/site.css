@@ -147,3 +147,5 @@ body:has(dialog[open]){overflow:hidden}
 .mirrors a{white-space:nowrap;min-height:32px}
 @media(max-width:560px){.source-picker:not([hidden]){flex-direction:column}.mirrors>span{width:100%}.download .mirrors{gap:4px 16px}}
 @media(max-width:355px){.download .mirrors{font-size:14px;gap:3px 12px}.mirrors a{gap:3px}.sources button{min-width:94px;padding-inline:10px}}
+#notes .sample-note{font-size:.91em;line-height:1.55}
+.goal-preview{color:var(--teal);font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:zoom-in}

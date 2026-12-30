@@ -40,6 +40,8 @@ Con la puntuación automática, alcanzar tu objetivo diario vale 1 punto. El má
 
 Las tareas puntuales y periódicas aparecen a la derecha de la pantalla principal. Para contar repeticiones, pon `#` delante del número, como en «Beber #8 vasos de agua». Haz clic derecho en una casilla para abrir las notas del día, escribir en el diario, añadir imágenes, marcar un día libre o ajustar la puntuación.
 
+**Avance de la versión 0.2.90** · Pulsa la bandera para fijar objetivos anuales. Si el 31 de diciembre está dentro del periodo de registro, ese día verás los objetivos pendientes como recordatorios. Si marcas uno como cumplido antes de esa fecha, pasará a las notas de ese día. El [informe anual](../../images/es-ES/report-goals.webp) mostrará la fecha y la hora. El último día de prórroga de una tarea puntual, Effidots te ofrecerá ampliarla desde las 15:00. También puedes marcarla como «Obsoleta» en la lista.
+
 <p align="center">
   <a href="../../images/es-ES/notes.webp"><img src="../../images/es-ES/notes.webp" width="300" alt="Ejemplo · Notas y tareas del día"></a><br>
   <sub>Ejemplo · Notas y tareas del día</sub>

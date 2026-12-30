@@ -79,11 +79,11 @@ if (gallery) {
 const lightbox = document.querySelector('dialog');
 if (lightbox.showModal) {
   const view = lightbox.querySelector('img');
-  for (const link of document.querySelectorAll('.enlarge')) {
+  for (const link of document.querySelectorAll('.enlarge, .goal-preview')) {
     link.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      view.alt = link.querySelector('img').alt;
+      view.alt = link.querySelector('img')?.alt ?? link.textContent.trim();
       view.src = link.href;
       lightbox.showModal();
     });

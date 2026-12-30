@@ -40,6 +40,8 @@ Avec le calcul automatique, atteindre votre objectif quotidien rapporte 1 point.
 
 Les tâches ponctuelles et récurrentes apparaissent à droite de l’écran d’accueil. Pour compter les répétitions, placez `#` devant le nombre, comme dans « Boire #8 verres d’eau ». Un clic droit sur une case ouvre les notes du jour. Vous pouvez écrire dans votre journal, ajouter des images, indiquer un jour de repos ou ajuster le score.
 
+**Aperçu de la version 0.2.90** · Cliquez sur le drapeau pour fixer vos objectifs annuels. Si le 31 décembre fait partie de la période d’enregistrement, un rappel indique les objectifs en attente. Cochez un objectif en avance pour le déplacer dans les notes du jour. Le [bilan annuel](../../images/fr-FR/report-goals.webp) en indique la date et l’heure. Le dernier jour de report d’une tâche ponctuelle, dès 15 h, Effidots propose de la reporter à nouveau. Vous pouvez aussi la marquer « Obsolète » dans la liste.
+
 <p align="center">
   <a href="../../images/fr-FR/notes.webp"><img src="../../images/fr-FR/notes.webp" width="300" alt="Exemple · Notes et tâches du jour"></a><br>
   <sub>Exemple · Notes et tâches du jour</sub>

@@ -40,6 +40,8 @@ Reaching your daily work target earns 1 point, with a daily maximum of 1.5 point
 
 One-time and recurring tasks appear on the right of the home screen. To count repetitions, put `#` before a number, as in “Drink #8 glasses of water”. Right-click a square to open the day’s notes, write a diary entry, add images, mark a day off or adjust your score.
 
+**0.2.90 preview** · Click the flag to set annual goals. Unfinished goals appear as reminders on December 31 if it falls within your recording period. Check one off early and it moves to that day’s notes. Your [year in review](images/en-US/report-goals.webp) shows when you finished. On the last day a one-time task carries over, Effidots offers another extension from 3 pm. You can mark the task “No longer needed” in the list.
+
 <p align="center">
   <a href="images/en-US/notes.webp"><img src="images/en-US/notes.webp" width="300" alt="Example · Notes and tasks for one day"></a><br>
   <sub>Example · Notes and tasks for one day</sub>
