@@ -37,9 +37,9 @@ p,li{font-size:17px;line-height:1.72;color:var(--muted);text-wrap:pretty}
 .pitch p{font-size:clamp(17px,1.36vw,19px);margin-top:22px;max-width:50ch;line-height:1.65;color:#334f69}
 .actions{margin-top:32px;gap:12px;flex-wrap:wrap}
 .systems,.caption,figcaption,.req{font-size:14px;color:#455f7b}.systems{margin-top:17px}.systems span,.caption span{padding:0 5px}
-.report{min-width:0}.sheet{display:block;position:relative;aspect-ratio:1984/1312;overflow:hidden;background:white;border-radius:4.1%/6.2%;box-shadow:0 18px 56px -13px #2d426d3b,0 0 0 1px #ffffff9e}
-.sheet .annual{position:absolute;max-width:none;width:108.871%;left:-4.435%;top:-35.06%}
-.caption{width:fit-content;gap:3px;margin:17px auto 0;justify-content:center;color:#2c4664;font-weight:550;text-shadow:0 0 5px #ffffff}.caption .i{margin-left:6px}
+.report{min-width:0}.sheet{display:block;position:relative;aspect-ratio:1456/856;overflow:hidden;background:white;border-radius:3.25%/5.53%;box-shadow:0 18px 56px -13px #2d426d3b,0 0 0 1px #ffffff9e}
+.sheet .annual{position:absolute;max-width:none;width:96.9%;left:1.55%;top:-35%}
+.caption{width:fit-content;gap:3px;margin:7px auto 0;min-height:49px;justify-content:center;color:#2c4664;font-weight:550;text-shadow:0 0 5px #ffffff}.caption .i{margin-left:6px}
 .enlarge{display:block;cursor:zoom-in;position:relative;border-radius:20px}.enlarge:hover .caption{text-decoration:underline;text-underline-offset:4px}
 .promise{border-block:1px solid #192a4910;background:#f8fbfe}.promise .wrap{gap:11px;justify-content:center;text-align:center;font-weight:530;font-size:15px;line-height:1.7;color:#385472;padding-block:19px;text-wrap:balance}.promise .i{width:21px;height:21px;color:var(--teal)}
 .gallery,.focusgrid,.privacy{padding-block:clamp(58px,6.6vw,95px)}
@@ -184,17 +184,17 @@ body:has(dialog[open]){overflow:hidden}
  .demo-footer a{margin:0 0 0 auto;font-size:12px}
 }
 
-/* The short tour uses the original report as its loading and end frame. */
-.report.tour .sheet{aspect-ratio:1456/856;border-radius:3.25%/5.53%}
-.tour .sheet .annual{width:96.9%;left:1.55%;top:-35%}
-.tour .caption{margin:0;font-size:14px;line-height:1.3;text-align:right}
-.tour .enlarge{border-radius:6px;padding-block:9px;align-self:center}
-.tour .demo-frame,.tour .still{position:absolute;inset:0;overflow:hidden}
-.tour .still{background:#fff;cursor:zoom-in}
+/* Reserve the same area before the first decoded frame, including on slow connections. */
+.tour .caption{margin:0;min-height:0;font-size:14px;line-height:1.3;text-align:right}
+.tour .enlarge{border-radius:6px;padding-block:9px;align-self:center;margin-left:auto}
+.tour .demo-frame{position:absolute;inset:0;overflow:hidden}
+.sheet:has(>noscript)+.caption{margin-right:0}
+:is(.sheet:has(>noscript),.tour .demo-frame:not(.ready)){background:linear-gradient(120deg,#effbf9,#f2f5ff)}
+:is(.sheet:has(>noscript),.tour .demo-frame:not(.ready))::before{content:"";position:absolute;top:50%;left:50%;width:10px;height:10px;margin:-5px;border-radius:3px;background:#17ba9e;box-shadow:-16px 0 #ffb115,16px 0 #488feb}
+.tour .demo-frame:not(.ready) video{opacity:0}
 .tour .demo-frame video{display:block;width:100%;height:100%;object-fit:contain}
 .tour .tour-info{display:flex;align-items:center;gap:12px;min-height:49px;justify-content:space-between;margin-top:7px}
 .tour .tour-state:not([hidden]){display:flex;align-items:center;gap:9px;min-height:42px;min-width:0;background:transparent;padding:0;border:0;text-align:left;color:#112f49;font-size:14px;font-weight:550;line-height:1.35}
-.tour .tour-state[hidden]+.enlarge{margin-inline:auto}
 .tour .tour-state svg{flex:none;width:30px;height:30px;background:#fff;color:#00695f;box-shadow:0 1px 5px #29445012;border:1px solid #0a564b21;border-radius:50%;padding:6px}
 .tour .tour-state:hover svg{background:#edfffb}
 .tour .time-line{position:absolute;inset:auto 0 0;display:block;height:3px;background:#fff9}

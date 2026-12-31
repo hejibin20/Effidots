@@ -4,13 +4,23 @@
   const watch = document.querySelector('#demo .demo-link');
   const link = report?.querySelector('.enlarge');
   const sheet = link?.querySelector('.sheet');
-  const image = sheet?.querySelector('.annual');
-  if (!watch || !image || !('IntersectionObserver' in window)) return;
+  if (!sheet) return;
+
+  // The HTML provides the report inside noscript. Only fetch it here if
+  // playback is unavailable, never as an overlay while the clip loads.
+  function showReport() {
+    const image = new Image();
+    image.className = 'annual';
+    image.alt = ''; // The surrounding link already describes the report.
+    image.src = link.href;
+    sheet.replaceChildren(image);
+  }
+  if (!watch || !('IntersectionObserver' in window)) return showReport();
 
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const connection = navigator.connection;
   const skipPreview = () => motion.matches || connection?.saveData || /2g/.test(connection?.effectiveType || '');
-  if (skipPreview()) return;
+  if (skipPreview()) return showReport();
 
   const labels = {
     'zh-CN': ['暂停演示','继续播放','点击今天的格子加分','右键写下心得笔记','完成的任务自动收起'],
@@ -22,19 +32,8 @@
     'ja-JP': ['一時停止','再生を続ける','今日のスコアを記録','右クリックでメモ','タスクを完了'],
     'ko-KR': ['일시 정지','계속 재생','오늘 점수 기록','오른쪽 클릭으로 메모','할 일 완료']
   }[document.documentElement.lang];
-  if (!labels) return;
+  if (!labels) return showReport();
 
-  // Keep both links available while loading. The short silent video sits
-  // behind the report until the browser has actually started playback.
-  const poster = document.createElement('a');
-  poster.className = 'still';
-  poster.href = link.href;
-  poster.append(image);
-  poster.addEventListener('click', event => {
-    if (event.button || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
-    event.preventDefault();
-    link.click();
-  });
   const frame = document.createElement('a');
   frame.className = 'demo-frame';
   frame.href = watch.href;
@@ -61,7 +60,7 @@
   const description = toggle.querySelector('span');
   report.classList.add('tour');
   report.prepend(sheet);
-  sheet.append(frame, poster);
+  sheet.replaceChildren(frame);
   info.append(toggle, link);
   report.append(info);
 
@@ -69,28 +68,25 @@
   let pausedByUser = false;
   let disabled = false;
 
-  function showReport(show) {
-    if (show && (document.activeElement === frame || document.activeElement === toggle)) {
-      link.focus({preventScroll:true});
-    } else if (!show && document.activeElement === poster) {
-      link.focus({preventScroll:true});
-    }
-    poster.hidden = !show;
-    toggle.hidden = show;
-    frame.tabIndex = show ? -1 : 0;
-    frame.setAttribute('aria-hidden', String(show));
-  }
-
-  // A blocked or unsupported preview must never turn into a second play button.
-  // The original report and the full-length demo remain usable in that case.
+  // Restore the original link and layout if autoplay is blocked or fails.
   function disablePreview() {
     if (disabled) return;
     disabled = true;
-    showReport(true);
+    const focused = report.contains(document.activeElement);
+    viewport.disconnect();
+    modalChanged.disconnect();
+    document.removeEventListener('visibilitychange', sync);
+    motion.removeEventListener?.('change', sync);
+    connection?.removeEventListener?.('change', sync);
     clip.autoplay = false;
     clip.pause();
     clip.removeAttribute('src');
     clip.load();
+    showReport();
+    link.prepend(sheet);
+    report.classList.remove('tour');
+    report.replaceChildren(link);
+    if (focused) link.focus({preventScroll:true});
   }
 
   function paint() {
@@ -122,9 +118,11 @@
     });
   }
 
+  clip.addEventListener('loadeddata', () => frame.classList.add('ready'), {once:true});
   clip.addEventListener('playing', () => {
     if (!canRun()) return clip.pause();
-    showReport(false);
+    frame.classList.add('ready');
+    toggle.hidden = false;
     paint();
   });
   clip.addEventListener('timeupdate', paint);
@@ -147,5 +145,4 @@
   }
   motion.addEventListener?.('change', sync);
   connection?.addEventListener?.('change', sync);
-  showReport(true);
 })();

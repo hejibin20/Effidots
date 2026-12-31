@@ -96,6 +96,17 @@ if (lightbox.showModal) {
 // The link still opens the MP4 when scripts or modal dialogs are unavailable.
 const demo = document.querySelector('#demo-player');
 const watch = document.querySelector('.demo-link');
+// If the separate tour script failed to load, its noscript placeholder
+// is still present after both deferred scripts have had a chance to run.
+if (watch) document.addEventListener('DOMContentLoaded', () => {
+  const pending = document.querySelector('#demo .sheet > noscript');
+  if (!pending) return;
+  const image = new Image();
+  image.alt = '';
+  image.className = 'annual';
+  image.src = pending.closest('a').href;
+  pending.replaceWith(image);
+});
 if (demo?.showModal && watch) {
   const film = demo.querySelector('video');
   const subtitles = film.querySelector('track');
