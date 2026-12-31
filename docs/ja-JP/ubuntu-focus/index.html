@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ubuntu の集中モード | Effidots</title>
-<meta name="description" content="作業に必要なウィンドウをあらかじめ選んでおきます。予約時刻になると、Effidots がウィンドウのタイトルを確認し、許可されていないウィンドウを最小化します。予約の前にルールを試してみてください。">
+<title>Ubuntuでアプリやサイトの利用を制限する集中モード｜Effidots</title>
+<meta name="description" content="Ubuntuで勉強や作業に集中したい時間帯を予約。ウィンドウのタイトルに含まれるキーワードで、許可した画面以外を最小化します。設定例とX11・GNOME Waylandでの利用条件を紹介します。">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://effidots.com/ja-JP/ubuntu-focus/">
@@ -21,20 +21,20 @@
 <meta property="og:site_name" content="Effidots">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:url" content="https://effidots.com/ja-JP/ubuntu-focus/">
-<meta property="og:title" content="Ubuntu の集中モード | Effidots">
-<meta property="og:description" content="作業に必要なウィンドウをあらかじめ選んでおきます。予約時刻になると、Effidots がウィンドウのタイトルを確認し、許可されていないウィンドウを最小化します。予約の前にルールを試してみてください。">
+<meta property="og:title" content="Ubuntuでアプリやサイトの利用を制限する集中モード｜Effidots">
+<meta property="og:description" content="Ubuntuで勉強や作業に集中したい時間帯を予約。ウィンドウのタイトルに含まれるキーワードで、許可した画面以外を最小化します。設定例とX11・GNOME Waylandでの利用条件を紹介します。">
 <meta property="og:image" content="https://effidots.com/assets/ja-JP/focus.webp">
 <meta property="og:image:alt" content="画面例 · 集中時間の予約">
 <meta property="og:image:width" content="1120">
 <meta property="og:image:height" content="1283">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Ubuntu の集中モード | Effidots">
-<meta name="twitter:description" content="作業に必要なウィンドウをあらかじめ選んでおきます。予約時刻になると、Effidots がウィンドウのタイトルを確認し、許可されていないウィンドウを最小化します。予約の前にルールを試してみてください。">
+<meta name="twitter:title" content="Ubuntuでアプリやサイトの利用を制限する集中モード｜Effidots">
+<meta name="twitter:description" content="Ubuntuで勉強や作業に集中したい時間帯を予約。ウィンドウのタイトルに含まれるキーワードで、許可した画面以外を最小化します。設定例とX11・GNOME Waylandでの利用条件を紹介します。">
 <meta name="twitter:image" content="https://effidots.com/assets/ja-JP/focus.webp">
 <link rel="icon" type="image/png" href="../../assets/mirror.png">
 <link rel="stylesheet" href="../../assets/site.css?v=goals90">
 <link rel="stylesheet" href="../../assets/ubuntu-focus.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Ubuntu の集中モード | Effidots", "url": "https://effidots.com/ja-JP/ubuntu-focus/", "description": "作業に必要なウィンドウをあらかじめ選んでおきます。予約時刻になると、Effidots がウィンドウのタイトルを確認し、許可されていないウィンドウを最小化します。予約の前にルールを試してみてください。", "inLanguage": "ja-JP", "image": "https://effidots.com/assets/ja-JP/focus.webp", "isPartOf": {"@type": "WebSite", "name": "Effidots", "url": "https://effidots.com/"}, "about": {"@type": "SoftwareApplication", "name": "Effidots", "url": "https://effidots.com/ja-JP/", "operatingSystem": "Ubuntu 22.04+ amd64", "applicationCategory": "ProductivityApplication", "softwareRequirements": "Ubuntu 22.04+ amd64 · glibc ≥ 2.35", "screenshot": "https://effidots.com/assets/ja-JP/focus.webp", "downloadUrl": "https://github.com/hejibin20/Effidots/releases/latest"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Ubuntuでアプリやサイトの利用を制限する集中モード｜Effidots", "url": "https://effidots.com/ja-JP/ubuntu-focus/", "description": "Ubuntuで勉強や作業に集中したい時間帯を予約。ウィンドウのタイトルに含まれるキーワードで、許可した画面以外を最小化します。設定例とX11・GNOME Waylandでの利用条件を紹介します。", "inLanguage": "ja-JP", "image": "https://effidots.com/assets/ja-JP/focus.webp", "isPartOf": {"@type": "WebSite", "name": "Effidots", "url": "https://effidots.com/"}, "about": {"@type": "SoftwareApplication", "name": "Effidots", "url": "https://effidots.com/ja-JP/", "operatingSystem": "Ubuntu 22.04+ amd64", "applicationCategory": "ProductivityApplication", "softwareRequirements": "Ubuntu 22.04+ amd64 · glibc ≥ 2.35", "screenshot": "https://effidots.com/assets/ja-JP/focus.webp", "downloadUrl": "https://github.com/hejibin20/Effidots/releases/latest"}}</script>
 <script defer src="../../assets/site.js?v=goals90"></script>
 </head>
 <body class="cjk">
@@ -48,8 +48,8 @@
 <main id="top">
 <section class="hero"><div class="wrap intro">
 <div class="pitch">
-<h1>Ubuntu で集中時間を予約する</h1>
-<p>作業に必要なウィンドウをあらかじめ選んでおきます。予約時刻になると、Effidots がウィンドウのタイトルを確認し、許可されていないウィンドウを最小化します。予約の前にルールを試してみてください。</p>
+<h1>Ubuntuで集中モードを予約する</h1>
+<p>勉強や仕事に必要なアプリやページのタイトルから、許可するキーワードを選びます。予約した時間になると、Effidots がタイトルを確認し、ルールに合わないウィンドウを最小化します。予約前にルールを試しておきましょう。</p>
 <div class="actions"><a class="btn primary" href="#download"><svg viewBox="0 0 24 24" aria-hidden="true" class="i" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>Ubuntu 版をダウンロード</a><a class="btn secondary" href="#example">設定例を見る<svg viewBox="0 0 24 24" aria-hidden="true" class="i" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
 <div class="systems">Ubuntu 22.04+ amd64 <span>·</span> X11 / GNOME Wayland</div>
 </div>
