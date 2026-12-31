@@ -14,8 +14,8 @@
 </p>
 
 <p align="center">
-  <a href="images/en-US/annual-report.png"><img src="images/en-US/annual-report.png" width="500" alt="2025 in review, with 272 days scored and a longest streak of 62 days"></a><br>
-  <sub>A year in review, exported directly from Effidots. Your scoring settings determine how work hours translate into points.</sub>
+  <a href="images/en-US/annual-report.png"><img src="images/en-US/annual-report.png" width="500" alt="2026 in review, with 265 days scored and a longest streak of 71 days"></a><br>
+  <sub>Based on the developer’s own records, with some details adjusted. Your scoring settings determine how work hours translate into points.</sub>
 </p>
 
 <p align="center">

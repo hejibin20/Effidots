@@ -14,8 +14,8 @@
 </p>
 
 <p align="center">
-  <a href="../../images/pt-BR/annual-report.png"><img src="../../images/pt-BR/annual-report.png" width="500" alt="Balanço de 2025 com 272 dias com pontos e uma sequência máxima de 62 dias"></a><br>
-  <sub>Exemplo de relatório anual exportado do Effidots. Suas configurações de pontuação determinam como as horas de trabalho se convertem em pontos.</sub>
+  <a href="../../images/pt-BR/annual-report.png"><img src="../../images/pt-BR/annual-report.png" width="500" alt="Balanço de 2026 com 265 dias com pontos e uma sequência máxima de 71 dias"></a><br>
+  <sub>Os dados se baseiam nos registros reais do desenvolvedor, com alguns ajustes. Suas configurações de pontuação determinam como as horas de trabalho se convertem em pontos.</sub>
 </p>
 
 <p align="center">

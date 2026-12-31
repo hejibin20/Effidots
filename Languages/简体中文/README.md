@@ -14,8 +14,8 @@
 </p>
 
 <p align="center">
-  <a href="../../images/zh-CN/annual-report.png"><img src="../../images/zh-CN/annual-report.png" width="500" alt="2025 年度工作报告，全年 272 天有得分，最长连续 62 天"></a><br>
-  <sub>从 Effidots 直接导出的年度工作报告示意图。工时与分数的关系取决于个人计分设置。</sub>
+  <a href="../../images/zh-CN/annual-report.png"><img src="../../images/zh-CN/annual-report.png" width="500" alt="2026 年度工作报告，全年 265 天有得分，最长连续 71 天"></a><br>
+  <sub>基于开发者的真实数据，展示内容与原始记录不完全一致。工时与分数的关系取决于个人计分设置。</sub>
 </p>
 
 <p align="center">

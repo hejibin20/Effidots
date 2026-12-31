@@ -14,8 +14,8 @@
 </p>
 
 <p align="center">
-  <a href="../../images/es-ES/annual-report.png"><img src="../../images/es-ES/annual-report.png" width="500" alt="Resumen de 2025 con 272 días con puntos y una racha máxima de 62 días"></a><br>
-  <sub>Informe anual exportado desde Effidots. La relación entre horas y puntos depende de tus ajustes de puntuación.</sub>
+  <a href="../../images/es-ES/annual-report.png"><img src="../../images/es-ES/annual-report.png" width="500" alt="Resumen de 2026 con 265 días con puntos y una racha máxima de 71 días"></a><br>
+  <sub>Los datos se basan en los registros reales del desarrollador, con algunos cambios. La relación entre horas y puntos depende de tus ajustes de puntuación.</sub>
 </p>
 
 <p align="center">

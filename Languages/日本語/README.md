@@ -14,8 +14,8 @@
 </p>
 
 <p align="center">
-  <a href="../../images/ja-JP/annual-report.png"><img src="../../images/ja-JP/annual-report.png" width="500" alt="2025年の年間活動レポート。得点のあった日は272日、最長連続日数は62日。"></a><br>
-  <sub>Effidots から直接書き出した年間作業レポートの例です。作業時間に対する点数は採点設定によって変わります。</sub>
+  <a href="../../images/ja-JP/annual-report.png"><img src="../../images/ja-JP/annual-report.png" width="500" alt="2026年の年間活動レポート。得点のあった日は265日、最長連続日数は71日。"></a><br>
+  <sub>開発者の実際の記録をもとに、一部を変更しています。作業時間に対する点数は採点設定によって変わります。</sub>
 </p>
 
 <p align="center">

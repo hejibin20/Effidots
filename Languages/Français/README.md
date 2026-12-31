@@ -14,8 +14,8 @@
 </p>
 
 <p align="center">
-  <a href="../../images/fr-FR/annual-report.png"><img src="../../images/fr-FR/annual-report.png" width="500" alt="Bilan 2025 du développeur, avec 272 jours de points et une série de 62 jours consécutifs"></a><br>
-  <sub>Exemple de bilan annuel exporté depuis Effidots. Le rapport entre durée de travail et points dépend de vos réglages.</sub>
+  <a href="../../images/fr-FR/annual-report.png"><img src="../../images/fr-FR/annual-report.png" width="500" alt="Bilan 2026 du développeur, avec 265 jours de points et une série de 71 jours consécutifs"></a><br>
+  <sub>Ces données proviennent des relevés du développeur et ont été en partie modifiées. Le rapport entre durée de travail et points dépend de vos réglages.</sub>
 </p>
 
 <p align="center">

@@ -14,8 +14,8 @@
 </p>
 
 <p align="center">
-  <a href="../../images/ko-KR/annual-report.png"><img src="../../images/ko-KR/annual-report.png" width="500" alt="2025년 연간 활동 보고서. 점수를 얻은 날은 272일, 최장 연속 기록은 62일입니다."></a><br>
-  <sub>Effidots에서 직접 내보낸 연간 작업 보고서 예시입니다. 작업 시간에 따른 점수는 개인 설정에 따라 달라집니다.</sub>
+  <a href="../../images/ko-KR/annual-report.png"><img src="../../images/ko-KR/annual-report.png" width="500" alt="2026년 연간 활동 보고서. 점수를 얻은 날은 265일, 최장 연속 기록은 71일입니다."></a><br>
+  <sub>개발자의 실제 기록을 바탕으로 일부 내용을 조정했습니다. 작업 시간에 따른 점수는 개인 설정에 따라 달라집니다.</sub>
 </p>
 
 <p align="center">
