@@ -11,7 +11,9 @@
   function showReport() {
     const image = new Image();
     image.className = 'annual';
-    image.alt = ''; // The surrounding link already describes the report.
+    image.alt = link.dataset.previewAlt || link.textContent.trim();
+    image.sizes = link.dataset.previewSizes;
+    image.srcset = link.dataset.previewSet;
     image.src = link.href;
     sheet.replaceChildren(image);
   }

@@ -28,46 +28,84 @@ if (suggestion) {
   }
 }
 
+// A cached page may outlive a particular thumbnail. The full screenshot
+// remains a usable fallback even if a responsive candidate fails.
+function restoreOriginal(image) {
+  if (image?.srcset && !image.naturalWidth) image.removeAttribute('srcset');
+}
+document.addEventListener('error', event => {
+  if (event.target instanceof HTMLImageElement) restoreOriginal(event.target);
+}, true);
+for (const image of document.querySelectorAll('img[srcset]')) {
+  if (image.complete) restoreOriginal(image);
+}
+
 const gallery = document.querySelector('.gallery');
 if (gallery) {
   const screens = Array.from(gallery.querySelectorAll('.slide'));
   const tabs = Array.from(gallery.querySelectorAll('.switches a'));
-  function setScreen(id) {
-    const i = Math.max(0, screens.findIndex(s => s.id === id));
-    screens.forEach((s, n) => s.hidden = n !== i);
-    tabs.forEach((link, n) => {
-      if (n === i) link.setAttribute('aria-current','true');
-      else link.removeAttribute('aria-current');
-    });
+  const screenIndex = id => Math.max(0, screens.findIndex(s => s.id === id));
+  let requested = 0;
+
+  function prepare(i, priority) {
+    const image = screens[i].querySelector('img');
+    if (priority === 'high' || image.fetchPriority !== 'high') image.fetchPriority = priority;
+    image.loading = 'eager';
+    return image;
+  }
+  function setScreen(id, waitForImage = false) {
+    const i = screenIndex(id);
+    const request = ++requested;
+    const image = prepare(i, waitForImage ? 'high' : 'auto');
+    tabs.forEach(tab => tab.removeAttribute('data-pending'));
+    function show() {
+      if (request !== requested) return;
+      gallery.removeAttribute('aria-busy');
+      tabs[i].removeAttribute('data-pending');
+      screens.forEach((s, n) => s.hidden = n !== i);
+      tabs.forEach((link, n) => {
+        if (n === i) link.setAttribute('aria-current','true');
+        else link.removeAttribute('aria-current');
+      });
+    }
+    // Keep the current screenshot visible during a cold switch. Never let a
+    // late decode replace the visitor's more recent choice or block navigation.
+    if (!waitForImage || image.complete || !image.decode) return show();
+    gallery.setAttribute('aria-busy','true');
+    tabs[i].setAttribute('data-pending','');
+    const timeout = setTimeout(show, 2000);
+    image.decode().catch(() => {}).then(() => { clearTimeout(timeout); show(); });
   }
   gallery.classList.add('enhanced');
   setScreen(location.hash.slice(1));
 
-  // Hidden lazy images would otherwise start downloading on the first click.
-  // Reuse the actual slide images so opening them at full size uses the same URL.
   if (!navigator.connection?.saveData && 'IntersectionObserver' in window) {
     const nearby = new IntersectionObserver(entries => {
       if (!entries.some(entry => entry.isIntersecting)) return;
       nearby.disconnect();
-      for (const screen of screens) {
-        if (!screen.hidden) continue;
-        const image = screen.querySelector('img');
-        image.fetchPriority = 'low';
-        image.loading = 'eager';
-        image.decode?.().catch(() => {}); // A failed decode must never block a tab.
-      }
+      screens.forEach((screen, i) => {
+        if (screen.hidden) prepare(i, 'low').decode?.().catch(() => {});
+      });
     }, {rootMargin: '600px 0px'});
     nearby.observe(gallery);
   }
 
-  tabs.forEach(tab => tab.addEventListener('click', event => {
-    if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    const focusY = tab.getBoundingClientRect().top;
-    setScreen(tab.hash.slice(1));
-    history.replaceState(null,'',tab.hash);
-    if (Math.abs(tab.getBoundingClientRect().top - focusY) > 1) window.scrollBy({top:tab.getBoundingClientRect().top-focusY,behavior:'instant'});
-  }));
+  tabs.forEach((tab, i) => {
+    function warm() {
+      if (screens[i].hidden && !navigator.connection?.saveData) {
+        prepare(i, 'high').decode?.().catch(() => {});
+      }
+    }
+    for (const event of ['pointerenter','focus','pointerdown']) tab.addEventListener(event, warm);
+    tab.addEventListener('click', event => {
+      if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const focusY = tab.getBoundingClientRect().top;
+      setScreen(tab.hash.slice(1), true);
+      history.replaceState(null,'',tab.hash);
+      if (Math.abs(tab.getBoundingClientRect().top - focusY) > 1) window.scrollBy({top:tab.getBoundingClientRect().top-focusY,behavior:'instant'});
+    });
+  });
   document.querySelectorAll('a[href="#calendar"]').forEach(link => link.addEventListener('click', () => setScreen('home')));
   window.addEventListener('hashchange', () => {
     if (['#calendar','#home','#notes','#overview'].includes(location.hash)) {
@@ -77,14 +115,27 @@ if (gallery) {
   });
 }
 const lightbox = document.querySelector('dialog:not(#demo-player)');
-if (lightbox.showModal) {
-  const view = lightbox.querySelector('img');
+if (lightbox?.showModal) {
   for (const link of document.querySelectorAll('.enlarge, .goal-preview')) {
     link.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      view.alt = link.querySelector('img')?.alt ?? link.textContent.trim();
+      const preview = link.querySelector('img');
+      const view = new Image();
+      view.alt = preview?.alt || link.dataset.previewAlt || link.textContent.trim();
+      const small = preview?.naturalWidth && preview.currentSrc;
+      if (small && small !== link.href) {
+        const ratio = preview.naturalWidth / preview.naturalHeight;
+        view.style.width = 'min(94vw, ' + 92 * ratio + 'vh, 1750px)';
+        view.style.aspectRatio = String(ratio);
+        view.style.backgroundImage = 'url("' + small + '")';
+        view.addEventListener('load', () => view.removeAttribute('style'), {once:true});
+        view.addEventListener('error', () => { view.src = small; }, {once:true});
+      }
+      view.fetchPriority = 'high';
       view.src = link.href;
+      lightbox.querySelector('img')?.remove();
+      lightbox.append(view);
       lightbox.showModal();
     });
   }
@@ -92,7 +143,6 @@ if (lightbox.showModal) {
     if (event.target === lightbox) lightbox.close();
   });
 }
-
 // The link still opens the MP4 when scripts or modal dialogs are unavailable.
 const demo = document.querySelector('#demo-player');
 const watch = document.querySelector('.demo-link');
@@ -102,9 +152,12 @@ if (watch) document.addEventListener('DOMContentLoaded', () => {
   const pending = document.querySelector('#demo .sheet > noscript');
   if (!pending) return;
   const image = new Image();
-  image.alt = '';
+  const link = pending.closest('a');
+  image.alt = link.dataset.previewAlt || link.textContent.trim();
+  image.sizes = link.dataset.previewSizes;
+  image.srcset = link.dataset.previewSet;
   image.className = 'annual';
-  image.src = pending.closest('a').href;
+  image.src = link.href;
   pending.replaceWith(image);
 });
 if (demo?.showModal && watch) {
