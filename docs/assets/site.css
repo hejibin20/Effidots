@@ -217,10 +217,16 @@ dialog img{background:center / contain no-repeat}
 
 /* Site statistics are separate from records kept in the desktop app. */
 .footer{flex-wrap:wrap}
-.web-metrics{width:100%;border-top:1px solid #233d581f;padding-top:9px;font-size:14px}
+.footer-meta{width:100%;border-top:1px solid #233d581f;padding-top:9px;font-size:14px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px 32px}
+.footer-contact,.footer-contact span{display:flex;align-items:center;gap:7px}
+.footer-contact{flex:none;flex-wrap:wrap;justify-content:center;gap:0 10px;max-width:100%;min-height:38px}
+.footer-contact a{color:var(--teal);display:inline-flex;align-items:center;min-height:38px;overflow-wrap:anywhere;text-underline-offset:4px}
+.footer-contact a:hover,.footer-contact a:focus-visible{text-decoration:underline}
+.web-metrics{flex:1;min-width:0}
 .web-metrics summary{width:fit-content;min-height:38px;gap:8px}
 .web-metrics summary:hover{color:var(--teal)}
 .web-metrics summary::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
 .web-metrics[open] summary::after{transform:translateY(2px) rotate(225deg)}
 .web-metrics p{max-width:85ch;margin:0 0 4px;line-height:1.7}
-@media(max-width:800px){.web-metrics summary{margin:auto}}
+@media(max-width:930px){.footer-meta{flex-direction:column;align-items:center}.web-metrics{width:100%;flex:none}.web-metrics summary{margin:auto}}
+@media(max-width:420px){.footer-contact{flex-direction:column}.footer-contact span{min-height:24px}}
